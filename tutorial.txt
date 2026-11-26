@@ -1,0 +1,133 @@
+# VF2 P2 tutorial: a scripted second player for Virtua Fighter 2 Recomp.
+#
+# Two ways to run it:
+#   1. Headless, with the project's own runner (needs the ROM and a build):
+#        vf2run <vf2.zip> <frames> --script tutorial.txt --free-play --png all
+#      The script plays once through, with a shot at each lesson.
+#   2. Live, beside the real game, with vf2-p2-tutorial.py (Linux, no build):
+#        python3 vf2-p2-tutorial.py --lesson 2
+#      The runner creates a virtual gamepad, drives P2 through the lesson on
+#      a loop, and prints the narration below to the terminal. You play P1.
+#
+# The game runs at 60 frames a second, so wait 60 is one second.
+# P2 starts on the right, facing left: p2left walks toward P1.
+# Guard is a button in VF2 (p2guard), not hold-back. A throw is guard+punch.
+# P1's buttons and the coins are setup only: the live runner skips them and
+# tells you what to do instead.
+
+# --- Setup: get into a versus match (vf2run: --free-play makes coins moot) ---
+at 900
+press coin1 6
+wait 20
+press coin1 6
+wait 60
+press start1 6
+wait 30
+press start2 6
+wait 60
+shot select
+wait 120
+press p1punch 4
+wait 10
+press p2punch 4
+wait 60
+shot picked
+wait 400
+shot round1
+
+# === LESSON 1: The standing dummy ===
+# P2 stands still. Walk in and try your basic strings: punch, punch,
+# kick — then back off and come in again. If P2 is standing there doing
+# nothing, the pad is working and you are ready for the real lessons.
+wait 600
+shot lesson1-dummy
+wait 600
+shot lesson1-dummy2
+# === END LESSON 1 ===
+
+# === LESSON 2: Block practice ===
+# P2 holds guard the whole time. Guard blocks punches and kicks — but
+# not throws. Walk up and throw P2 (guard + punch together), then back
+# off and try again. If your punches keep getting blocked, the lesson
+# is working.
+hold p2guard
+wait 600
+shot lesson2-block
+wait 600
+release p2guard
+# === END LESSON 2 ===
+
+# === LESSON 3: Walk-in ===
+# P2 walks toward you, pauses, walks again. Keep P2 out with a quick
+# punch or kick as they close in — don't let them reach you. If they do
+# reach you, they just stand there: walk out and reset the spacing.
+hold p2left
+wait 120
+release p2left
+wait 60
+hold p2left
+wait 120
+release p2left
+wait 60
+hold p2left
+wait 120
+release p2left
+wait 120
+shot lesson3-walkin
+# === END LESSON 3 ===
+
+# === LESSON 4: The metronome ===
+# P2 punches once every two seconds, on the beat. Guard the punch, then
+# punish with your own punch while P2 recovers. The beat never changes,
+# so this is timing practice, not reaction practice — that comes next.
+press p2punch 4
+wait 116
+press p2punch 4
+wait 116
+press p2punch 4
+wait 116
+shot lesson4-beat
+press p2punch 4
+wait 116
+press p2punch 4
+wait 116
+# === END LESSON 4 ===
+
+# === LESSON 5: Low attack ===
+# P2 crouches and kicks low on the beat. A standing guard does NOT
+# block a low kick — hold down + guard to crouch-guard, then punish.
+# If the low kicks keep landing, you are standing up. Crouch.
+hold p2down
+press p2kick 4
+wait 116
+press p2kick 4
+wait 116
+press p2kick 4
+wait 116
+shot lesson5-low
+press p2kick 4
+wait 116
+release p2down
+# === END LESSON 5 ===
+
+# === LESSON 6: The thrower ===
+# P2 walks in and throws you (guard + punch). The escape is to input
+# your own throw — guard + punch — just as P2's throw lands. If you
+# keep P2 out with pokes, the throw never comes: spacing is the real
+# defence here.
+hold p2left
+wait 90
+release p2left
+press p2guard+p2punch 4
+wait 120
+shot lesson6-throw
+hold p2left
+wait 90
+release p2left
+press p2guard+p2punch 4
+wait 120
+# === END LESSON 6 ===
+
+# Tutorial over. In the live runner, pick another lesson or quit;
+# in vf2run the game just keeps running to the frame count you gave.
+shot tutorial-done
