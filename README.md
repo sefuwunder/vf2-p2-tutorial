@@ -47,10 +47,10 @@ The same `tutorial.txt` runs under vf2run — no live game, screenshots at
 each lesson:
 
 ```sh
-vf2run <vf2.zip> 6200 --script tutorial.txt --free-play --png all
+vf2run <vf2.zip> 6155 --script tutorial.txt --free-play --png all
 ```
 
-6200 frames is the whole script (about 103 seconds). The `shot` markers
+6155 frames is the whole script (about 108 seconds at the game's 57.52 Hz). The `shot` markers
 land in the output directory as `lesson1-dummy.png`, `lesson2-block.png`, etc.
 
 ## The lessons
@@ -64,7 +64,7 @@ land in the output directory as `lesson1-dummy.png`, `lesson2-block.png`, etc.
 | 5 | Low attack | Crouches, low-kicks on the beat | Crouch guard (down + guard) vs standing guard |
 | 6 | The thrower | Walks in and throws | Throw escape, or keep them out entirely |
 
-Timings assume the game runs at 60 fps. Lesson durations are 5–20 seconds
+Timings assume the game runs at 57.52 fps. Lesson durations are 5–21 seconds
 per pass; in live mode each lesson loops until you move on.
 
 ## Editing the lessons
@@ -102,4 +102,4 @@ run is on your machine. What *was* verified here:
 If P2 doesn't move in the live game, check pad assignment first (step 2
 above) — that's the most likely cause. If the pad never appears in Controls,
 check `/dev/uinput` access. If inputs feel late, confirm the game is running
-at 60 fps; the runner's clock is 60 fps and it trusts that.
+at its 57.52 fps; the runner's clock is 57.52 fps and it trusts that.

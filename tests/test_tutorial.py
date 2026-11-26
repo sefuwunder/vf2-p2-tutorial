@@ -55,7 +55,7 @@ class TestParse(unittest.TestCase):
         ev = tut.lesson_events(self.lessons[3])
         presses = [f for f, k, a in ev if k == "press" and a == "p2punch"]
         gaps = [b - a for a, b in zip(presses, presses[1:])]
-        self.assertEqual(gaps, [120, 120, 120, 120])  # one punch every 2s
+        self.assertEqual(gaps, [115, 115, 115, 115])  # one punch every 2s at 57.52 Hz
 
     def test_lesson5_crouch_held_during_kicks(self):
         ev = tut.lesson_events(self.lessons[4])

@@ -9,7 +9,7 @@
 #      The runner creates a virtual gamepad, drives P2 through the lesson on
 #      a loop, and prints the narration below to the terminal. You play P1.
 #
-# The game runs at 60 frames a second, so wait 60 is one second.
+# The game runs at 57.52 frames a second, so wait 58 is about one second.
 # P2 starts on the right, facing left: p2left walks toward P1.
 # Guard is a button in VF2 (p2guard), not hold-back. A throw is guard+punch.
 # P1's buttons and the coins are setup only: the live runner skips them and
@@ -80,17 +80,18 @@ shot lesson3-walkin
 # P2 punches once every two seconds, on the beat. Guard the punch, then
 # punish with your own punch while P2 recovers. The beat never changes,
 # so this is timing practice, not reaction practice — that comes next.
+# (115 frames at the game's 57.52 Hz is 2.0 seconds.)
 press p2punch 4
-wait 116
+wait 111
 press p2punch 4
-wait 116
+wait 111
 press p2punch 4
-wait 116
+wait 111
 shot lesson4-beat
 press p2punch 4
-wait 116
+wait 111
 press p2punch 4
-wait 116
+wait 111
 # === END LESSON 4 ===
 
 # === LESSON 5: Low attack ===
@@ -99,14 +100,14 @@ wait 116
 # If the low kicks keep landing, you are standing up. Crouch.
 hold p2down
 press p2kick 4
-wait 116
+wait 111
 press p2kick 4
-wait 116
+wait 111
 press p2kick 4
-wait 116
+wait 111
 shot lesson5-low
 press p2kick 4
-wait 116
+wait 111
 release p2down
 # === END LESSON 5 ===
 

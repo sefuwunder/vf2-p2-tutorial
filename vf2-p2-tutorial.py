@@ -2,8 +2,8 @@
 """vf2-p2-tutorial — drive player 2 in Virtua Fighter 2 Recomp as a tutorial dummy.
 
 The lessons live in tutorial.txt, in the project's own input-script format
-(src/host/input_script.h: wait / press / hold / release / shot / at, at 60
-frames a second). This runner plays that file live, beside the real game,
+(src/host/input_script.h: wait / press / hold / release / shot / at, at
+57.52 frames a second). This runner plays that file live, beside the real game,
 through a virtual gamepad — so you play P1 and the script plays P2.
 
     python3 vf2-p2-tutorial.py --list            list the lessons
@@ -37,7 +37,7 @@ import struct
 import sys
 import time
 
-FPS = 60.0
+FPS = 16000000.0 / (656.0 * 424.0)  # 57.524160 Hz: the Model 2 board's rate (vf2-recomp FRAME_HZ)
 FRAME = 1.0 / FPS
 
 # --- evdev constants (linux/input-event-codes.h) — no dependency needed ---
@@ -260,7 +260,7 @@ class NullPad:
 
 
 def run_actions(actions, pad, realtime=True, quiet=False):
-    """Play one rebased action list at 60 fps. Returns the frames it ran."""
+    """Play one rebased action list at 57.52 fps. Returns the frames it ran."""
     t0 = time.monotonic()
     last_frame = 0
     held = set()
